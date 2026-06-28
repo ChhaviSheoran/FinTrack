@@ -3,12 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login-FinTrack Pro</title>
+    <title>Login - FinTrack Pro</title>
     <script src="auth.js"></script>
-    <script>
-        checkAuth(false);
-    </script>
-
+    <script>checkAuth(false);</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="login.css">
 </head>
 <body>
@@ -26,23 +24,26 @@
             </div>
             <button type="submit">Login</button>
         </form>
-        <p style="margin-top: 15px; font-size: 14px;">Don't have an account? <a href="register.html">Register here</a></p>
+        <div id="loginAlert" class="alert"></div>
+        <p style="margin-top: 18px; font-size: 14px; color: var(--ft-muted);">
+            Don't have an account? <a href="register.html">Register here</a>
+        </p>
     </div>
 
     <script>
+    const alertEl = document.getElementById('loginAlert');
     document.getElementById('loginForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const username = document.getElementById('loginUsername').value;
+        const username = document.getElementById('loginUsername').value.trim();
         const password = document.getElementById('loginPassword').value;
-
         const attempt = loginUser(username, password);
-
         if (attempt.success) {
             window.location.replace('index.html');
         } else {
-            alert(attempt.message); 
+            alertEl.className = 'alert error';
+            alertEl.innerText = attempt.message;
         }
     });
-</script>
+    </script>
 </body>
 </html>

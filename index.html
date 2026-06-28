@@ -1,37 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FinTrack Pro - Functional</title>
-    
+    <title>FinTrack Pro</title>
     <script src="auth.js"></script>
-    <script>
-        checkAuth(true);
-    </script>
-
+    <script>checkAuth(true);</script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
     <div class="app-container">
         <aside class="sidebar">
             <div class="logo">
-                <i class="fa-solid fa-layer-group"></i>
+                <i class="fa-solid fa-chart-line"></i>
                 <div>
                     <h2>FinTrack Pro</h2>
-                    <p>Enterprise Finance</p>
+                    <p>Personal Finance</p>
                 </div>
             </div>
 
             <nav class="nav-menu">
-                <a href="#" class="nav-item active" data-target="dashboard-view"><i class="fa-solid fa-border-all"></i>
-                    Dashboard</a>
+                <a href="#" class="nav-item active" data-target="dashboard-view"><i class="fa-solid fa-border-all"></i> Dashboard</a>
                 <a href="#" class="nav-item" data-target="settings-view"><i class="fa-solid fa-gear"></i> Settings</a>
+                <a href="#" class="nav-item" data-target="trash-view"><i class="fa-solid fa-trash"></i> Trash <span id="trashCount" style="margin-left:auto; font-size:11px; background:var(--bg-subtle); padding:2px 8px; border-radius:10px;">0</span></a>
             </nav>
 
             <button class="add-btn" id="openAddModalBtn">
@@ -41,15 +35,13 @@
 
         <main class="main-content">
             <header class="topbar">
-
-                <div class="user-actions" style="display: flex; align-items: center;">
+                <div class="user-actions">
                     <div class="user-profile">
                         <div class="user-info">
                             <span class="name" id="topbarName">----</span>
                         </div>
                     </div>
-                    
-                    <button id="logoutBtn" style="margin-left: 20px; padding: 8px 16px; border: 1px solid #ccc; border-radius: 6px; background: transparent; cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: inherit; font-weight: 500;">
+                    <button id="logoutBtn" class="logout-btn">
                         <i class="fa-solid fa-right-from-bracket"></i> Logout
                     </button>
                 </div>
@@ -80,7 +72,7 @@
                         <h3 id="displayExpense" class="text-red">$0.00</h3>
                     </div>
                     <div class="card">
-                        <div class="card-icon bg-blue"><i class="fa-solid fa-piggy-bank"></i></div>
+                        <div class="card-icon bg-teal"><i class="fa-solid fa-piggy-bank"></i></div>
                         <p>Total Transactions</p>
                         <h3 id="displayCount">0</h3>
                     </div>
@@ -88,26 +80,21 @@
 
                 <div class="dashboard-grid">
                     <div class="main-column">
-                        <div class="card chart-card" style="margin-bottom: 20px;">
-                            <div class="card-header">
-                                <h3>Cash Flow Analysis</h3>
-                            </div>
-                            <div class="chart-area" style="height: 250px; position: relative;">
+                        <div class="card" style="margin-bottom: 20px;">
+                            <div class="card-header"><h3>Cash Flow Analysis</h3></div>
+                            <div class="chart-area">
                                 <canvas id="cashFlowChart"></canvas>
                             </div>
                         </div>
 
-                        <div class="card table-card">
-                            <div class="card-header">
-                                <h3>All Transactions</h3>
-                            </div>
-                            <div style="display: flex; gap: 12px; align-items: center;">
-                                <div class="search-bar">
-                                    <i class="fa-solid fa-magnifying-glass"></i>
+                        <div class="card">
+                            <div class="card-header"><h3>All Transactions</h3></div>
+                            <div style="display: flex; gap: 12px; align-items: center; margin-bottom: 16px;">
+                                <div class="search-bar" style="flex:1; width:auto;">
+                                    <i class="fa-solid fa-magnifying-glass" style="color:var(--text-muted);"></i>
                                     <input type="text" id="searchInput" placeholder="Search transactions...">
                                 </div>
-                                <select id="typeFilter"
-                                    style="padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-main); color: var(--text-dark); cursor: pointer; outline: none;">
+                                <select id="typeFilter" style="width:auto;">
                                     <option value="all">All Types</option>
                                     <option value="income">Income Only</option>
                                     <option value="expense">Expense Only</option>
@@ -124,8 +111,7 @@
                                             <th>ACTIONS</th>
                                         </tr>
                                     </thead>
-                                    <tbody id="transactionTableBody">
-                                    </tbody>
+                                    <tbody id="transactionTableBody"></tbody>
                                 </table>
                             </div>
                         </div>
@@ -133,20 +119,21 @@
 
                     <div class="side-column">
                         <div class="card">
-                            <div class="card-header">
-                                <h3>Preferences</h3>
-                            </div>
+                            <div class="card-header"><h3>Preferences</h3></div>
                             <div class="preference-item">
-                                <div>
-                                    <h4>Dark Mode</h4>
-                                </div>
+                                <div><h4>Dark Mode</h4></div>
                                 <label class="switch">
                                     <input type="checkbox" id="darkModeToggle">
                                     <span class="slider round"></span>
                                 </label>
                             </div>
-                            <button id="resetDataBtn" class="btn-outline full-width text-red mt-1"
-                                style="border-color: #ffcccc; background: #fff5f5;">
+                            <button id="convertCurrencyBtn" class="convert-btn mt-1">
+                                <i class="fa-solid fa-arrow-right-arrow-left"></i> Convert Currency
+                            </button>
+                            <button id="clearConvertBtn" class="clear-convert-btn" style="display:none;">
+                                <i class="fa-solid fa-xmark"></i> Remove Conversion
+                            </button>
+                            <button id="resetDataBtn" class="reset-btn">
                                 <i class="fa-solid fa-trash"></i> Reset All Data
                             </button>
                         </div>
@@ -161,13 +148,10 @@
                         <p>Manage your account profile and app formatting.</p>
                     </div>
                 </div>
-
                 <div class="dashboard-grid">
                     <div class="main-column">
                         <div class="card">
-                            <div class="card-header">
-                                <h3>Profile Details</h3>
-                            </div>
+                            <div class="card-header"><h3>Profile Details</h3></div>
                             <form id="settingsForm" style="margin-top: 10px;">
                                 <div class="form-row">
                                     <div class="form-group">
@@ -191,42 +175,73 @@
                     </div>
                 </div>
             </div>
+
+            <div id="trash-view" class="view-section">
+                <div class="page-header">
+                    <div>
+                        <h1>Trash</h1>
+                        <p>Deleted transactions. Restore them or remove forever.</p>
+                    </div>
+                    <div>
+                        <button id="emptyTrashBtn" class="btn-danger"><i class="fa-solid fa-fire"></i> Empty Trash</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div style="overflow-x:auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DATE</th>
+                                    <th>DESCRIPTION</th>
+                                    <th>CATEGORY</th>
+                                    <th>AMOUNT</th>
+                                    <th>DELETED ON</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="trashTableBody"></tbody>
+                        </table>
+                    </div>
+                    <div id="trashEmptyState" class="empty-state" style="display:none;">
+                        <i class="fa-solid fa-trash-can"></i>
+                        Trash is empty.
+                    </div>
+                </div>
+            </div>
         </main>
     </div>
 
+    <!-- Add / Edit transaction modal -->
     <div id="transactionModal" class="modal">
         <div class="modal-content">
             <div class="modal-header">
                 <h3 id="modalTitle">Add Transaction</h3>
-                <span class="close-modal">&times;</span>
+                <span class="close-modal" data-close="transactionModal">&times;</span>
             </div>
             <form id="transactionForm">
                 <input type="hidden" id="txId">
-                <div class="form-group" style="margin-bottom: 12px;">
+                <div class="form-group">
                     <label>Type</label>
                     <select id="txType" required>
                         <option value="expense">Expense</option>
                         <option value="income">Income</option>
                     </select>
                 </div>
-                <div class="form-group" style="margin-bottom: 12px;">
+                <div class="form-group">
                     <label>Description</label>
-                    <input type="text" id="txDescription" placeholder="e.g. Amazon, Salary, Coffee" required
-                        style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;">
+                    <input type="text" id="txDescription" placeholder="e.g. Amazon, Salary, Coffee" required>
                 </div>
-                <div class="form-row" style="margin-bottom: 12px;">
+                <div class="form-row">
                     <div class="form-group">
                         <label>Amount</label>
-                        <input type="number" id="txAmount" step="0.01" min="0" required
-                            style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;">
+                        <input type="number" id="txAmount" step="0.01" min="0" required>
                     </div>
                     <div class="form-group">
                         <label>Date</label>
-                        <input type="date" id="txDate" required
-                            style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 6px;">
+                        <input type="date" id="txDate" required>
                     </div>
                 </div>
-                <div class="form-group" style="margin-bottom: 12px;">
+                <div class="form-group">
                     <label>Category</label>
                     <select id="txCategory" required>
                         <option value="" disabled selected>Select a category</option>
@@ -245,7 +260,53 @@
         </div>
     </div>
 
+    <!-- Currency converter modal -->
+    <div id="convertModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Convert Currency</h3>
+                <span class="close-modal" data-close="convertModal">&times;</span>
+            </div>
+            <p style="color:var(--text-muted); font-size:13px; margin-bottom:16px;">
+                Converts every stored transaction amount from your current currency to the selected one using approximate rates.
+            </p>
+            <div class="form-group">
+                <label>From</label>
+                <input type="text" id="convertFrom" disabled>
+            </div>
+            <div class="form-group">
+                <label>To</label>
+                <select id="convertTo">
+                    <option value="$">USD ($)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="£">GBP (£)</option>
+                    <option value="₹">INR (₹)</option>
+                    <option value="¥">JPY (¥)</option>
+                </select>
+            </div>
+            <div style="font-size:13px; color:var(--text-muted); margin-bottom:14px;" id="rateHint"></div>
+            <button id="confirmConvertBtn" class="btn-accent full-width">Convert</button>
+        </div>
+    </div>
+
+    <!-- Permanent-delete confirm modal -->
+    <div id="confirmDeleteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Permanently?</h3>
+                <span class="close-modal" data-close="confirmDeleteModal">&times;</span>
+            </div>
+            <div class="warn-box">
+                <strong><i class="fa-solid fa-triangle-exclamation"></i> Warning</strong>
+                This action cannot be undone. The selected transaction(s) will be permanently removed and cannot be recovered.
+            </div>
+            <div style="display:flex; gap:10px;">
+                <button class="btn-outline full-width" data-close="confirmDeleteModal">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn-danger full-width">Delete Forever</button>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
-
 </html>

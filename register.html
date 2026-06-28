@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register-FinTrack Pro</title>
+    <title>Register - FinTrack Pro</title>
     <script src="auth.js"></script>
-    <script>
-        checkAuth(false);
-    </script>
-
+    <script>checkAuth(false);</script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="register.css">
-
 </head>
 <body>
     <div class="auth-card">
@@ -27,24 +24,28 @@
             </div>
             <button type="submit">Register</button>
         </form>
-        <p style="margin-top: 15px; font-size: 14px;">Already have an account? <a href="login.html">Login here</a></p>
+        <div id="regAlert" class="alert"></div>
+        <p style="margin-top: 18px; font-size: 14px; color: var(--ft-muted);">
+            Already have an account? <a href="login.html">Login here</a>
+        </p>
     </div>
 
     <script>
+    const alertEl = document.getElementById('regAlert');
     document.getElementById('registerForm').addEventListener('submit', function(e) {
         e.preventDefault();
-        const username = document.getElementById('regUsername').value;
+        const username = document.getElementById('regUsername').value.trim();
         const password = document.getElementById('regPassword').value;
-
         const attempt = registerUser(username, password, '$');
-
         if (attempt.success) {
-            alert(attempt.message);
-            window.location.href = 'login.html'; 
+            alertEl.className = 'alert info';
+            alertEl.innerText = attempt.message + ' Redirecting…';
+            setTimeout(() => window.location.href = 'login.html', 900);
         } else {
-            alert(attempt.message);
+            alertEl.className = 'alert error';
+            alertEl.innerText = attempt.message;
         }
     });
-</script>
+    </script>
 </body>
 </html>
